@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherish Wild</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+/* ===== SECTION BASE ===== */
+.section{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:15px;
+}
+
+/* ===== PAGE 1 ===== */
+#page1{
+  background:linear-gradient(135deg,#ffc9e6,#baf5d5);
+}
+
+.title{
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  color:#ff4fa3;
+  margin-bottom:20px;
+}
+
+.circle{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff8ec7,#6ee7b7);
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff7eb3,#5dd39e);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* ===== PAGE 2 ===== */
+#page2{
+  display:none;
+  background:linear-gradient(135deg,#ffe4f2,#d9fbe8);
+}
+
+.welcome{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:#ff4fa3;
+  margin-bottom:20px;
+}
+
+.gate-wrapper{
+  position:relative;
+  width:150px;
+  height:150px;
+  cursor:pointer;
+  perspective:1000px;
+}
+
+.gate-door{
+  position:absolute;
+  width:50%;
+  height:100%;
+  background:linear-gradient(#ff9ed0,#7ce0b8);
+  transition:1.2s ease;
+}
+
+.left{
+  left:0;
+  transform-origin:left;
+}
+
+.right{
+  right:0;
+  transform-origin:right;
+}
+
+.open .left{ transform:rotateY(-100deg); }
+.open .right{ transform:rotateY(100deg); }
+
+/* ===== PAGE 3 ===== */
+#page3{
+  display:none;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6ec,#c6f7d4);
+  padding-top:10px;
+}
+
+.home-title{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:#ff4fa3;
+  margin-bottom:8px;
+}
+
+/* Compact bubble layout */
+.bubble-area{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-content:center;
+  gap:6px;
+  width:100%;
+  height:85vh;
+}
+
+.bubble{
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:9px;
+  color:white;
+  white-space:nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="section">
+  <div class="title">Cherish Wild</div>
+  <div class="circle"></div>
+  <button class="btn" onclick="goGate()">Enter</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="section">
+  <div class="welcome">WELCOME</div>
+  <div class="gate-wrapper" onclick="openGate()" id="gate">
+    <div class="gate-door left"></div>
+    <div class="gate-door right"></div>
+  </div>
+  <p style="font-size:12px;margin-top:10px;">Klik gerbang</p>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="section">
+  <div class="home-title">Cherish Wild</div>
+  <div class="bubble-area" id="bubbleArea"></div>
+</div>
+
+<audio id="gateSound">
+  <source src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const names=[
+"mienwok","Lbeehan","_RYONCT","hunncha","yejoown","Markclee","simjakpe","yjungwonm","hanzehn","choi3asn",
+"eolliot","chaeimnl","sanghreon","hminngi","Eunsueok","weiuming","Jihoontreasure","linyiir","Jongjyoon","dunknathachai",
+"tteongminie","Metawihn","joohua","Sayngwon","Tbaesan",
+"chaehyuna","Lheeseo","hyemhywu","naoireg","lizyeoyo","Leeisui","Sowonxim","jiwjoo","lluyuxiao","Yunjen",
+"hau_umm","haerinkanz","bbaoshangen","yangxizii","chiquiqa","kawaigyuka","bonnih","bonaau","ofkatarinae","Ningyae",
+"naaikoko","gowyounjungy","jenniel","FANGJlN","yiephyun"
+];
+
+function goGate(){
+  page1.style.display="none";
+  page2.style.display="flex";
+}
+
+function openGate(){
+  document.getElementById("gate").classList.add("open");
+  document.getElementById("gateSound").play();
+  setTimeout(()=>{
+    page2.style.display="none";
+    page3.style.display="flex";
+    createBubbles();
+  },1200);
+}
+
+function createBubbles(){
+  const area=document.getElementById("bubbleArea");
+  names.forEach(name=>{
+    const bubble=document.createElement("div");
+    bubble.className="bubble";
+    bubble.innerText=name;
+
+    const colors=[
+      "linear-gradient(135deg,#ff7eb3,#ffb3d9)",
+      "linear-gradient(135deg,#6ee7b7,#34d399)",
+      "linear-gradient(135deg,#ff9ed0,#7ce0b8)"
+    ];
+    bubble.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+    area.appendChild(bubble);
+  });
+}
+</script>
+
+</body>
+</html>
